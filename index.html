@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣诞聚会邀请函 · 12 月 26 日</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff1d5;background:#031914;font:16px "PingFang SC","Microsoft YaHei",sans-serif}
+main{position:relative;min-height:max(100svh,680px);overflow:hidden;background:radial-gradient(ellipse at 34% 47%,#155740 0%,#073d30 38%,#042920 73%,#011912)}
+canvas{position:absolute;width:100%;height:100%;pointer-events:none}
+header,nav,button,.brand,.row,aside{display:flex;align-items:center}header{position:absolute;top:0;width:100%;padding:30px 4%;justify-content:space-between;z-index:3}
+.brand{font:22px Georgia;letter-spacing:5px;gap:12px}nav{gap:12px}button{justify-content:center;color:inherit;border:1px solid #ffe5af66;background:#07382955;width:42px;height:42px;border-radius:50%;cursor:pointer}button:hover,button.active{background:#ffe5af33}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.brand svg{width:32px;height:32px}
+article{position:absolute;top:50%;left:54%;width:min(39%,490px);text-align:center;opacity:0;transform:translateY(-42%) perspective(700px) rotateX(-20deg);transition:opacity 1s,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.open article{opacity:1;transform:translateY(-50%)}.tag{font:14px Georgia;letter-spacing:5px;color:#ffdaa0;display:flex;align-items:center;justify-content:center;gap:15px}.tag:before,.tag:after{content:"";height:1px;width:50px;background:#ffdaa088}
+h1{font:italic 500 clamp(68px,7.6vw,106px)/.84 "Times New Roman",serif;letter-spacing:-.055em;margin:28px 0 30px;text-shadow:0 3px 22px #ffb65533}
+h1 span{display:block;color:#ffda96}h1 span:before,h1 span:after{content:"✦";display:inline-block;font:normal .27em Georgia;vertical-align:middle;margin:0 9%}
+p{font:500 21px Songti SC,STSong,serif;letter-spacing:.13em;margin:0 0 30px}
+.details{border-top:1px solid #ffdc9966;text-align:left}.row{padding:16px 4px;gap:16px;border-bottom:1px solid #ffdc9944;line-height:1.5}.row svg,aside svg{color:#ffd393;flex:none}.row small{color:#ffdaaa;font:14px Georgia,"PingFang SC",sans-serif;width:86px;flex:none}.row strong{font-size:17px;font-weight:500}
+aside{margin-top:24px;justify-content:center;gap:9px;font-size:14px;color:#ffe2b9}aside svg{width:17px}
+@media(max-width:800px){
+main{min-height:max(100svh,760px);background:radial-gradient(ellipse at 50% 27%,#155740,#083c2c 43%,#021f18 93%)}
+header{padding:18px 5%}.brand{font-size:16px;gap:7px}.brand svg{width:24px}button{width:36px;height:36px}
+article{width:min(90%,430px);left:50%;top:auto;bottom:max(30px,5svh);transform:translate(-50%,26px)}.open article{transform:translate(-50%,0)}
+h1{font-size:clamp(49px,13vw,68px);margin:18px 0 20px}h1 span{display:inline}h1 span:before,h1 span:after{display:none}
+.tag{font-size:12px;letter-spacing:3px}p{font-size:18px;margin-bottom:19px}.row{padding:12px 0;gap:9px}.row small{width:73px}.row strong{font-size:16px}.row svg{width:19px}aside{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){article{transition:none}}
+
+main:not(.open){min-height:100svh}
+#tree{position:absolute;inset:5% 50% 0;transform:translateX(-50%);height:94%;width:min(86vw,72vh);border:0;background:none;border-radius:0;align-items:flex-end;padding-bottom:3svh;color:#ffe4ad;font-size:16px;letter-spacing:.2em}
+#tree:disabled{cursor:default}
+#tree span{opacity:0;transition:opacity .7s;text-shadow:0 0 18px #ffc16888}
+#tree.ready span{opacity:1}
+#tree:hover span{color:white}
+#tree:focus-visible{outline:1px dashed #ffe4ad}
+.open #tree{display:none}
+article{pointer-events:none}
+.open article{pointer-events:auto}
+.row strong{text-wrap:pretty}
+@media(min-width:801px) and (max-height:800px){h1{font-size:76px;margin:18px 0}p{margin-bottom:18px}.row{padding:12px 4px}}
+@media(max-width:800px){.open{min-height:max(100svh,735px)}.row{padding:10px 0}.row small{width:78px;white-space:nowrap}article{bottom:26px}h1{font-size:min(12vw,64px)}}
+a{color:#ffda96;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,a:focus-visible{color:#fff8e7}
+.map{display:block;font-size:14px;line-height:1.75;margin-top:4px}
+main:not(.open) article{visibility:hidden}
+@media(max-width:800px){.open{min-height:max(100svh,780px)}}
+</style>
+<main><canvas></canvas>
+<header><div class="brand"><svg viewBox="0 0 32 32" id="snow"><path id="arm" d="M16 16V1m-5 4 5 5 5-5"/><use href="#arm" transform="rotate(60 16 16)"/><use href="#arm" transform="rotate(120 16 16)"/><use href="#arm" transform="rotate(180 16 16)"/><use href="#arm" transform="rotate(240 16 16)"/><use href="#arm" transform="rotate(300 16 16)"/></svg>NOËL</div>
+<nav><button title="重播动画" aria-label="重播动画" id="again"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button id="music" title="播放或暂停音乐" aria-label="播放或暂停音乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></button></nav></header>
+<button id="tree" aria-controls="invite" aria-label="点击圣诞树，打开邀请函"><span>✧ 点击圣诞树，打开邀请函 ✧</span></button>
+<article id="invite" tabindex="-1" aria-hidden="true">
+<div class="tag">YOU’RE INVITED</div>
+<h1>Christmas <span>Party</span></h1>
+<p>邀请你来参加圣诞聚会</p>
+<div class="details">
+<div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg><small>Date</small><strong>12 月 26 日</strong></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><small>Location</small><strong>广州体育西<wbr><span style="display:inline-block">量时光.欢聚影音大客厅</span><a class="map" href="https://surl.amap.com/rATHLk14g90" target="_blank" rel="noopener noreferrer" aria-label="在高德地图查看聚会地点，体育西横街109号全季酒店隔壁上2层">体育西横街109号<wbr>全季酒店隔壁上2层</a></strong></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M8 4q4 6 8 0l6 3-2 5-3-1v10H7V11l-3 1-2-5Z"/></svg><small>Dress Code</small><strong>圣诞树</strong></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M3 20h18V10H3zM3 14q3 4 6 0 3 4 6 0 3 4 6 0M7 10V6m5 4V6m5 4V6M7 3v-.5M12 3v-.5M17 3v-.5"/></svg><small>Activities</small><strong>聚餐，圣诞蛋糕，投影，<wbr>天环圣诞装置</strong></div></div>
+<aside><svg viewBox="0 0 24 24"><path d="M4 18q2-3 2-8a6 6 0 0 1 12 0q0 5 2 8ZM10 21q2 2 4 0M12 2v2"/></svg><span>小提醒：<a href="https://xhslink.com/o/9yJYukmN7UO" target="_blank" rel="noopener noreferrer">预约天环圣诞装置</a></span></aside>
+</article></main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),main=$('main'),card=$('article'),rnd=Math.random,T=2*Math.PI,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+let w,h,mobile,start,opened,readyAt
+const tree=$("#tree"),clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x)
+function resize(){w=c.clientWidth;h=c.clientHeight;mobile=w<=800;let d=Math.min(2,devicePixelRatio);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(resize).observe(main);resize()
+function replay(){
+ main.classList.remove('open');card.setAttribute('aria-hidden','true')
+ opened=Infinity;start=performance.now();readyAt=reduce?0:3.45
+ tree.disabled=!reduce;tree.classList.toggle('ready',reduce)
+}
+tree.onclick=()=>{
+ opened=performance.now();main.classList.add('open');card.removeAttribute('aria-hidden')
+ card.focus({preventScroll:true});card.style.outline='none'
+}
+$('#again').onclick=replay;replay()
+function sprite(color,ball=false){
+let a=document.createElement('canvas');a.width=a.height=80;let b=a.getContext('2d'),f=ball?b.createRadialGradient(27,23,1,40,40,40):b.createRadialGradient(40,40,0,40,40,40)
+let stops=ball?[[0,'white'],[.14,'#fff3af'],[.33,color],[.8,color=='#46ddad'?'#034c38':'#a64c0b'],[1,'#ffca78']]:[[0,'#fffdeb'],[.17,color],[.22,color+'88'],[.5,color+'30'],[1,color+'00']]
+for(let [k,v] of stops)f.addColorStop(k,v);b.fillStyle=f;b.beginPath();b.arc(40,40,40,0,T);b.fill();return a}
+let imgs=[sprite('#ffb839'),sprite('#fff6cc'),sprite('#7fffd6'),sprite('#46ddad',true),sprite('#ffc847',true)]
+let pts=[],snow=Array.from({length:190},()=>[rnd(),rnd(),rnd()])
+for(let i=0;i<5300;i++){
+let y=Math.sqrt(rnd()),a=rnd()*T,r=(.014+.34*y)*(.55+.45*Math.sqrt(rnd()))*(.91+.09*Math.sin(42*y+Math.sin(a*6))),k=rnd()
+pts.push([y,a,r,k<.04?2:k<.37?1:0,.005+rnd()**3*.025])}
+for(let i=0;i<1200;i++){let y=i/1200;pts.push([y,31*y,.019+.354*y,1,.016+rnd()*.012])}
+for(let i=0;i<54;i++){let y=.12+.87*Math.sqrt(i/54);pts.push([y,i*2.4,.02+.31*y,i%3?3:4,.014+.022*y*rnd()])}
+function sparkle(x,y,r,n=4){g.beginPath();for(let i=0;i<2*n;i++){let a=i*Math.PI/n,l=i%2?r*(n==5?.44:.15):r;g.lineTo(x+l*Math.sin(a),y-l*Math.cos(a))}g.closePath();g.fill()}
+function frame(now){
+let e=Math.max(0,(now-start)/1000),t=reduce?0:now/1000,u=reduce?+(now>=opened):ease(clamp((now-opened)/1150))
+if(tree.disabled&&e>1.55)tree.disabled=false
+if(e>=readyAt&&!tree.classList.contains('ready'))tree.classList.add('ready')
+let area=mobile?card.offsetTop:h,H=Math.min(innerHeight*.66,w*1.02)*(1-u)+u*(mobile?Math.min(area*.73,w*.87):Math.min(.73*h,.55*w)),X=w*(.5-(mobile?0:.218)*u),Y=innerHeight*.485*(1-u)+u*area*(mobile?.55:.51)-H*.5
+g.clearRect(0,0,w,h);g.fillStyle='#ffefc4'
+for(let [x,y,z] of snow){g.globalAlpha=.16+.54*z;let a=x*w+10*Math.sin(t+x*30),b=(y*h+t*(7+15*z))%h;if(z>.95)sparkle(a,b,5+3*Math.sin(t*2+x*50));else{g.beginPath();g.arc(a,b,.45+1.35*z,0,T);g.fill()}}
+g.globalAlpha=1;g.save();g.translate(X,Y);g.scale(H,H)
+g.globalCompositeOperation='lighter'
+let spin=t*.36+(reduce?0:3*Math.min(1,e/3)**.5)
+for(let [y,a,r,k,s] of pts){
+let fade=reduce?1:ease(clamp((e-1.17-y*1.85-.25*Math.sin(a*13))/.82))
+if(!fade)continue
+let z=r*Math.cos(a+spin),p=1/(1-z*.55),x=r*Math.sin(a+spin)*p,b=y+z*.21,light=.5+.5*Math.sin(t*3+a*45+y*90)
+if(k>=3){if(z<0)continue;g.globalCompositeOperation='source-over';g.globalAlpha=1}
+else g.globalAlpha=Math.min(1,(.45+z)*(.42+light)*1.45)
+g.globalAlpha*=fade;s*=p;g.drawImage(imgs[k],x-s/2,b-s/2,s,s);if(k>=3)g.globalCompositeOperation='lighter'
+if(k==1&&light>.99&&z>0&&s>.024)sparkle(x,b,.014)}
+g.restore()
+g.save();g.globalCompositeOperation='lighter'
+function flight(v){
+ let q=1-(1-v)**2
+ return [X*q-(1-q)*.09*w+Math.sin(q*Math.PI)*w*.26,Y-.02*H+(1-q)*h*.57-Math.sin(q*Math.PI)*h*.18]
+}
+let f=reduce?1:clamp(e/1.4)
+if(!reduce&&e<2.2)for(let i=1;i<85;i++){
+ let v=e/1.4-i*.005
+ if(v<0||v>=1)continue
+ let [x,y]=flight(v),p=i/85
+ g.globalAlpha=(1-p)*.8
+ sparkle(x+Math.sin(i*33)*p*26,y+Math.cos(i*74)*p*30,(1-p)*(i%8?2:7))
+}
+let [sx,sy]=flight(f),size=H*(.05+.003*Math.sin(t*3))
+g.translate(sx,sy);g.rotate(-T*(1-f)**2)
+g.globalAlpha=.85;g.drawImage(imgs[0],-size*3,-size*3,size*6,size*6)
+g.globalAlpha=1;sparkle(0,0,size,5);g.restore()
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+const music=$('#music'),AudioEngine=window.AudioContext||window.webkitAudioContext
+let ctx,interval=null,muted=false,i=0
+const notes=[7,12,16,19,16,12,9,16,14,11,7,2,7,11,14,19,21,16,12,9,5,9,12,17,16,12,7,4,2,7,11,14]
+function play(){
+ if(ctx.state!=='running'||muted)return
+ const o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime
+ o.frequency.value=261.63*2**(notes[i++%32]/12)
+ o.connect(v).connect(ctx.destination)
+ v.gain.setValueAtTime(0,t)
+ v.gain.linearRampToValueAtTime(.075,t+.018)
+ v.gain.exponentialRampToValueAtTime(.0001,t+2)
+ o.start();o.stop(t+2)
+}
+function syncMusic(){
+ const on=!muted&&ctx?.state==='running'
+ music.classList.toggle('active',on)
+ music.setAttribute('aria-pressed',String(on))
+ music.title=on?'暂停音乐':'播放音乐'
+ if(on&&interval===null){play();interval=setInterval(play,405)}
+ if(!on){clearInterval(interval);interval=null}
+}
+function startMusic(){
+ if(!AudioEngine||muted)return
+ try{
+  if(!ctx){ctx=new AudioEngine();ctx.onstatechange=syncMusic}
+  if(ctx.state!=='running')ctx.resume().then(syncMusic).catch(syncMusic)
+  syncMusic()
+ }catch{syncMusic()}
+}
+music.onclick=()=>{
+ muted=ctx?.state==='running'&&!muted
+ if(muted){syncMusic();ctx.suspend().catch(syncMusic)}
+ else startMusic()
+}
+for(const event of ['pointerdown','touchend','click','keydown']){
+ document.addEventListener(event,e=>{
+  if(!music.contains(e.target)&&!muted&&ctx?.state!=='running')startMusic()
+ },{capture:true,passive:true})
+}
+document.addEventListener('WeixinJSBridgeReady',startMusic)
+startMusic()
+</script></html>
